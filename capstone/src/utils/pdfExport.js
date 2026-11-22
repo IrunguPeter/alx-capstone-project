@@ -31,7 +31,7 @@ export const exportToPDF = async (elementId, filename = 'PC-Build-Specs.pdf') =>
     pdf.setFontSize(22);
     pdf.text('PARTPICKER 2026', 20, 20);
     pdf.setFontSize(10);
-    pdf.text('RULE-BASED CURATION • BUILD VERIFIED', 20, 30);
+    pdf.text('RULES, NOT PROMPTS • COMPATIBILITY CHECKED', 20, 30);
 
     // Add the component image
     pdf.addImage(imgData, 'PNG', 10, 50, pdfWidth - 20, pdfHeight - 20);
@@ -39,7 +39,7 @@ export const exportToPDF = async (elementId, filename = 'PC-Build-Specs.pdf') =>
     // Add a footer
     pdf.setTextColor(150, 150, 150);
     pdf.setFontSize(8);
-    pdf.text(`Generated on ${new Date().toLocaleDateString()} • Ref: PC-2026-X89`, 20, pdf.internal.pageSize.getHeight() - 10);
+    pdf.text(`Generated on ${new Date().toLocaleDateString()} • PART PICKER`, 20, pdf.internal.pageSize.getHeight() - 10);
 
     pdf.save(filename);
   } catch (error) {

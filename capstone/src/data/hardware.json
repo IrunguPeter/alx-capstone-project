@@ -54,7 +54,6 @@
   "Motherboard": [
     { "name": "ASUS ROG Maximus Z890 Hero", "price": 699, "socket": "LGA1851", "ramType": "DDR5", "size": "ATX", "tdp": 50, "vendor": "ESGaming", "url": "https://esgaming.co.ke", "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop" },
     { "name": "MSI MPG Z890 Carbon WiFi", "price": 499, "socket": "LGA1851", "ramType": "DDR5", "size": "ATX", "tdp": 45, "vendor": "Amazon", "url": "https://amazon.com", "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop" },
-    { "name": "Lian Li Vision O11 Case", "price": 189, "socket": "AM5", "ramType": "DDR5", "size": "ATX", "tdp": 0, "vendor": "ShufflePCs", "url": "https://shufflepcs.co.ke", "image": "https://images.unsplash.com/photo-1587202395166-439ca08536df?q=80&w=400&auto=format&fit=crop" },
     { "name": "Gigabyte B650M (Refurbished)", "price": 85, "socket": "AM5", "ramType": "DDR5", "size": "Micro-ATX", "tdp": 30, "vendor": "eBay", "url": "https://ebay.com", "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop" },
     { "name": "MaxSun B760M Terminal", "price": 95, "socket": "LGA1700", "ramType": "DDR5", "size": "Micro-ATX", "tdp": 35, "vendor": "AliExpress", "url": "https://aliexpress.com", "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop" }
   ],

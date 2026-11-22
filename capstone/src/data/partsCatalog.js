@@ -1,4 +1,4 @@
-// Structured parts catalog for the deterministic build curator.
+// Structured parts catalog for the deterministic guided builder.
 // perf.{gaming,productivity} are relative indices 0-100 (higher = better).
 // All other fields are machine-readable compatibility constraints.
 

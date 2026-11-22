@@ -1,86 +1,84 @@
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
 import Checkout from './checkout';
+import { composeBuild } from '../utils/curator';
 
-const STATS = [
-  { value: '2,400+', label: 'Builds verified' },
-  { value: '05', label: 'Marketplaces' },
-  { value: '<1s', label: 'Curate response' },
-];
+const EXAMPLE = composeBuild('gaming', 1800);
 
-const fade = (delay) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: 'easeOut' },
-});
+const findItem = (label) => EXAMPLE.items.find((item) => item.label === label);
 
-const Hero = ({ onStartAI, onManual }) => {
+const Hero = ({ onGuided, onManual }) => {
+  const processor = findItem('Processor');
+  const board = findItem('Motherboard');
+  const power = findItem('Power Supply');
+
   return (
-    <section className="relative overflow-hidden grain bg-[#f6f3ec]">
-      {/* Hairline frame */}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-ink/10" />
+    <section className="hero paper-grain">
+      <div className="page-width hero-grid">
+        <div>
+          <h1 className="hero-title">
+            <span className="hero-line">One turn. One part.</span>
+            <span className="hero-line hero-line-accent">One checked build.</span>
+          </h1>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 py-24 md:py-36">
-        <div className="max-w-3xl">
-          <motion.p
-            {...fade(0)}
-            className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/60"
-          >
-            <span className="w-2 h-2 rounded-full bg-gold" />
-            Part Picker — 2026
-          </motion.p>
+          <p className="hero-copy">
+            Name a budget or choose the parts yourself. Each turn opens one more joint, while the
+            socket, memory, clearance and power checks stay on the sheet.
+          </p>
 
-          <motion.h1
-            {...fade(0.1)}
-            className="mt-8 font-display font-medium text-[2.75rem] leading-[1.04] tracking-[-0.02em] text-ink sm:text-6xl xl:text-7xl"
-          >
-            The PC builder that{' '}
-            <em className="font-light italic text-burgundy">checks its own math.</em>
-          </motion.h1>
-
-          <motion.p
-            {...fade(0.2)}
-            className="mt-7 max-w-xl text-lg font-light leading-relaxed text-ink/70"
-          >
-            Tell it your budget. It assembles a compatible 2026 build, then
-            cross-checks sockets, clearance and wattage before you commit.
-          </motion.p>
-
-          <motion.div
-            {...fade(0.3)}
-            className="mt-10 flex flex-wrap items-center gap-6"
-          >
-            <button
-              onClick={onStartAI}
-              className="bg-burgundy text-white px-9 py-4 rounded-full font-medium text-sm tracking-wide hover:bg-burgundy-deep transition-colors active:scale-[0.98]"
-            >
-              Start curated build
+          <div className="hero-actions">
+            <button type="button" className="btn btn-primary" onClick={onGuided}>
+              Build from a budget
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
-            <button
-              onClick={onManual}
-              className="group flex items-center gap-2 px-2 py-4 font-medium text-sm tracking-wide text-ink hover:text-burgundy transition-colors"
-            >
-              Manual configurator
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+            <button type="button" className="btn btn-quiet" onClick={onManual}>
+              Choose parts by hand
             </button>
-            <div className="w-full sm:w-auto">
-              <Checkout label="Donate" allowCustomAmount={true} />
-            </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            {...fade(0.4)}
-            className="mt-14 flex max-w-md divide-x divide-ink/10 border-t border-gold/40 pt-8"
-          >
-            {STATS.map((s) => (
-              <div key={s.label} className="px-6 first:pl-0">
-                <p className="font-display font-medium text-2xl text-ink">{s.value}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/45">
-                  {s.label}
-                </p>
-              </div>
-            ))}
-          </motion.div>
+          <div className="hero-rule">
+            <span>Rules, not prompts</span>
+            <span>The same inputs fold the same way</span>
+          </div>
+
+          <div className="support-fold" id="support">
+            <span>Keep the press running</span>
+            <Checkout label="Contribute" allowCustomAmount={true} className="donate-control" />
+          </div>
+        </div>
+
+        <div className="figure-stage" aria-hidden="true">
+          <div className="figure-topline">
+            <span>Example: gaming · $1,800</span>
+            <span>Sheet 01</span>
+          </div>
+
+          <div className="paper-fold fold-a">
+            <p className="fold-label">Step 04 · Processor</p>
+            <p className="fold-title">{processor?.name}</p>
+            <p className="fold-price">${processor?.price} · {processor?.socket} socket</p>
+          </div>
+
+          <div className="paper-fold fold-b">
+            <p className="fold-label">Step 10 · Board</p>
+            <p className="fold-title">{board?.name}</p>
+            <p className="fold-price">${board?.price} · {board?.ramType} memory</p>
+          </div>
+
+          <div className="paper-fold fold-c">
+            <p className="fold-label">Check · Power</p>
+            <p className="fold-title">{EXAMPLE.requiredPsu}W required</p>
+            <p className="fold-price">{power?.name}</p>
+          </div>
+
+          <div className="crank-disk">
+            <span className="crank-arm" style={{ '--turn': '28deg' }} />
+          </div>
+
+          <div className="figure-caption">
+            <span>Turn to advance</span>
+            <span>Inspect before you commit</span>
+          </div>
         </div>
       </div>
     </section>

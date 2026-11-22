@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T20:31:51Z",
+  "title": "Design System: PART PICKER",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kraft Paper",
+        "canonical": "#f4f0e7",
+        "tonalRamp": [
+          "#272216",
+          "#50442a",
+          "#7b683d",
+          "#a78c4e",
+          "#bca776",
+          "#cec0a1",
+          "#e2dbca",
+          "#f4f1ec"
+        ]
+      },
+      "fold": {
+        "role": "neutral",
+        "displayName": "Cut Sheet",
+        "canonical": "#fafaf7",
+        "tonalRamp": [
+          "#242419",
+          "#494931",
+          "#6f6f49",
+          "#96965f",
+          "#afaf83",
+          "#c6c6a9",
+          "#dedecf",
+          "#f2f2ed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#2a2f28",
+        "tonalRamp": [
+          "#1e201d",
+          "#3b4139",
+          "#596355",
+          "#768471",
+          "#96a191",
+          "#b5bdb3",
+          "#d5d9d4",
+          "#eff1ef"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Ink Deep",
+        "canonical": "#1f241e",
+        "tonalRamp": [
+          "#1d211d",
+          "#3a4239",
+          "#576354",
+          "#73856f",
+          "#93a290",
+          "#b4bdb2",
+          "#d4d9d3",
+          "#eff1ef"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#5f695e",
+        "tonalRamp": [
+          "#1e201d",
+          "#3b403a",
+          "#586057",
+          "#758174",
+          "#959e94",
+          "#b5bbb4",
+          "#d5d8d4",
+          "#eff0ef"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#879184",
+        "tonalRamp": [
+          "#1e201d",
+          "#3c403a",
+          "#596057",
+          "#778174",
+          "#969e94",
+          "#b6bbb4",
+          "#d5d8d4",
+          "#eff0ef"
+        ]
+      },
+      "sage": {
+        "role": "primary",
+        "displayName": "Sage Fold",
+        "canonical": "#90a48e",
+        "tonalRamp": [
+          "#1d211c",
+          "#394338",
+          "#546553",
+          "#70876d",
+          "#91a38f",
+          "#b2beb1",
+          "#d3dad3",
+          "#eff1ef"
+        ]
+      },
+      "sage-deep": {
+        "role": "primary",
+        "displayName": "Deep Sage",
+        "canonical": "#627f68",
+        "tonalRamp": [
+          "#1c221d",
+          "#374439",
+          "#516755",
+          "#6b8a71",
+          "#8da592",
+          "#b0bfb3",
+          "#d2dad4",
+          "#eef1ef"
+        ]
+      },
+      "sage-tint": {
+        "role": "secondary",
+        "displayName": "Sage Tint",
+        "canonical": "#dde6da",
+        "tonalRamp": [
+          "#1c231a",
+          "#384733",
+          "#546c4c",
+          "#6f9263",
+          "#90ab87",
+          "#b2c3ac",
+          "#d3dcd0",
+          "#eff2ee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Fold Rule",
+        "canonical": "#ccd4c8",
+        "tonalRamp": [
+          "#1e211c",
+          "#3b4337",
+          "#586652",
+          "#75896c",
+          "#95a58d",
+          "#b5bfb0",
+          "#d5dad2",
+          "#eff1ee"
+        ]
+      },
+      "warm": {
+        "role": "neutral",
+        "displayName": "Wash Paper",
+        "canonical": "#f1e3dc",
+        "tonalRamp": [
+          "#281b15",
+          "#533627",
+          "#805038",
+          "#ae6947",
+          "#c28b70",
+          "#d2af9d",
+          "#e4d2c9",
+          "#f4eeeb"
+        ]
+      },
+      "warm-ink": {
+        "role": "neutral",
+        "displayName": "Wash Ink",
+        "canonical": "#7d3f35",
+        "tonalRamp": [
+          "#281815",
+          "#522e29",
+          "#7e433a",
+          "#ab574a",
+          "#c07d72",
+          "#d0a69f",
+          "#e3cdc9",
+          "#f4edeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Hand-Cut Display",
+        "purpose": "Hero headline only.",
+        "fontFamily": "IM Fell English SC, Georgia, serif"
+      },
+      "headline": {
+        "displayName": "Fold Headline",
+        "purpose": "Section, panel, and step titles.",
+        "fontFamily": "IM Fell English SC, Georgia, serif"
+      },
+      "title": {
+        "displayName": "Part Title",
+        "purpose": "Part names on folds, results, and tiles."
+      },
+      "body": {
+        "displayName": "Workshop Body",
+        "purpose": "Explanatory copy and controls."
+      },
+      "label": {
+        "displayName": "Measured Label",
+        "purpose": "Tabs, metadata, chips, rules, and total labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fold",
+        "value": "0 18px 36px -24px rgba(42, 47, 40, 0.34)",
+        "purpose": "Hero figure and primary folded panels."
+      },
+      {
+        "name": "lift",
+        "value": "0 28px 54px -28px rgba(42, 47, 40, 0.4)",
+        "purpose": "Manual summary sheet and important result surfaces."
+      },
+      {
+        "name": "small-fold",
+        "value": "8px 11px 20px -14px rgba(42, 47, 40, 0.75)",
+        "purpose": "Individual folds, chips, part tiles, and crank disk."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fold-open",
+        "value": "560ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single result and step reveal; disabled under reduced motion."
+      },
+      {
+        "name": "crank-turn",
+        "value": "600ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Authoritative crank arm rotation."
+      },
+      {
+        "name": "state-ease",
+        "value": "180ms ease to 220ms ease",
+        "purpose": "Hover and focus transitions on controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on the paper strip: build from a budget.",
+      "html": "<button class=\"ds-btn-primary\">BUILD FROM A BUDGET <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h13m-5-5 5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border:1px solid transparent; border-radius:999px; background:var(--ink, #2a2f28); color:var(--fold, #fafaf7); font:700 14px/1 \"Source Sans 3\", system-ui, sans-serif; cursor:pointer; box-shadow:0 14px 28px -18px rgba(42,47,40,.9); transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease; } .ds-btn-primary:hover { background:var(--ink-deep, #1f241e); box-shadow:0 18px 32px -18px rgba(42,47,40,.95); transform:translateY(-2px); } .ds-btn-primary:active { transform:translateY(0); } .ds-btn-primary:focus-visible { outline:2px solid var(--sage-deep, #627f68); outline-offset:3px; } .ds-btn-primary:disabled { opacity:.55; cursor:wait; transform:none; }"
+    },
+    {
+      "name": "Sage Button",
+      "kind": "button",
+      "refersTo": "button-sage",
+      "description": "The secondary positive action that marks a supported build or donation.",
+      "html": "<button class=\"ds-btn-sage\">BACK THIS BUILD</button>",
+      "css": ".ds-btn-sage { display:inline-flex; align-items:center; justify-content:center; padding:14px 24px; border:1px solid var(--sage-deep, #627f68); border-radius:999px; background:var(--sage, #90a48e); color:var(--ink, #2a2f28); font:700 14px/1 \"Source Sans 3\", system-ui, sans-serif; cursor:pointer; transition:transform .2s ease, background-color .2s ease; } .ds-btn-sage:hover { background:var(--sage-tint, #dde6da); transform:translateY(-2px); } .ds-btn-sage:focus-visible { outline:2px solid var(--sage-deep, #627f68); outline-offset:3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The low-emphasis route alongside a primary action.",
+      "html": "<button class=\"ds-btn-quiet\">CHOOSE PARTS BY HAND</button>",
+      "css": ".ds-btn-quiet { display:inline-flex; align-items:center; justify-content:center; padding:14px 24px; border:1px solid var(--line, #ccd4c8); border-radius:999px; background:transparent; color:var(--ink, #2a2f28); font:700 14px/1 \"Source Sans 3\", system-ui, sans-serif; cursor:pointer; transition:transform .2s ease, border-color .2s ease, background-color .2s ease; } .ds-btn-quiet:hover { border-color:var(--sage-deep, #627f68); background:var(--fold, #fafaf7); transform:translateY(-2px); } .ds-btn-quiet:focus-visible { outline:2px solid var(--sage-deep, #627f68); outline-offset:3px; }"
+    },
+    {
+      "name": "Preset Slot",
+      "kind": "button",
+      "refersTo": "slot",
+      "description": "A ruled folded row that selects the build intent without preset-chip chrome.",
+      "html": "<button class=\"ds-slot is-active\" aria-pressed=\"true\"><span class=\"ds-slot-mark\" aria-hidden=\"true\"></span><span class=\"ds-slot-copy\"><span class=\"ds-slot-label\">GAMING</span><span class=\"ds-slot-note\">a high-refresh gaming rig</span></span><span class=\"ds-slot-budget\">$1800</span></button>",
+      "css": ".ds-slot { display:grid; grid-template-columns:14px minmax(0,1fr) auto; gap:12px; align-items:center; width:100%; padding:12px 16px; border:0; border-bottom:1px solid var(--line,#ccd4c8); background:transparent; color:var(--ink-soft,#5f695e); text-align:left; cursor:pointer; transition:background-color .18s ease,color .18s ease; } .ds-slot:last-child { border-bottom:0; } .ds-slot-mark { width:12px; height:12px; border:1px solid var(--ink,#2a2f28); border-radius:3px; background:var(--fold,#fafaf7); } .ds-slot-copy { display:flex; flex-direction:column; gap:3px; min-width:0; } .ds-slot-label { font:500 10px/1.4 \"IBM Plex Mono\",ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; } .ds-slot-note { font:400 13px/1.3 \"Source Sans 3\",system-ui,sans-serif; color:var(--ink-soft,#5f695e); } .ds-slot-budget { font:400 11px/1 \"IBM Plex Mono\",ui-monospace,monospace; color:var(--sage-deep,#627f68); } .ds-slot:hover { background:var(--fold,#fafaf7); color:var(--ink,#2a2f28); } .ds-slot.is-active { background:var(--sage-tint,#dde6da); color:var(--ink,#2a2f28); } .ds-slot.is-active .ds-slot-mark { border-color:var(--sage-deep,#627f68); background:var(--sage,#90a48e); } .ds-slot:focus-visible { outline:2px solid var(--sage-deep,#627f68); outline-offset:-3px; }"
+    },
+    {
+      "name": "Fold Panel",
+      "kind": "card",
+      "refersTo": "fold-panel",
+      "description": "The primary cut-paper surface for the budget form and manual wizard.",
+      "html": "<section class=\"ds-fold-panel\"><span class=\"ds-fold-tab\">BUDGET FOLD</span><h3>BUILD FROM A BUDGET</h3></section>",
+      "css": ".ds-fold-panel { position:relative; padding:34px; border:1px solid var(--line, #ccd4c8); border-radius:26px; background:var(--fold, #fafaf7); color:var(--ink, #2a2f28); box-shadow:0 18px 36px -24px rgba(42,47,40,.34); } .ds-fold-tab { position:absolute; top:-13px; left:34px; padding:7px 16px; border:1px solid var(--line, #ccd4c8); border-bottom:0; border-radius:10px 10px 0 0; background:var(--sage-tint, #dde6da); font:500 10px/1.4 \"IBM Plex Mono\", ui-monospace, monospace; letter-spacing:.18em; text-transform:uppercase; } .ds-fold-panel h3 { margin:0; font:400 clamp(1.75rem, 2.5vw, 2.5rem)/1.06 \"IM Fell English SC\", Georgia, serif; letter-spacing:-.04em; text-transform:uppercase; } @media (max-width:720px) { .ds-fold-panel { padding:24px 20px; } .ds-fold-tab { left:22px; } }"
+    },
+    {
+      "name": "Budget Field",
+      "kind": "input",
+      "refersTo": "budget-input",
+      "description": "The measured numeric field for the budget-led build sheet.",
+      "html": "<label class=\"ds-budget-field\"><span>$</span><input class=\"ds-budget-input\" type=\"number\" value=\"1800\" aria-label=\"Budget in USD\"></label>",
+      "css": ".ds-budget-field { display:flex; align-items:center; gap:12px; padding:0 20px; border:1px solid var(--line, #ccd4c8); border-radius:16px; background:var(--paper, #f4f0e7); box-shadow:inset 0 1px 0 rgba(255,255,255,.7); } .ds-budget-field:focus-within { border-color:var(--sage-deep, #627f68); } .ds-budget-field span { color:var(--sage-deep, #627f68); font:400 16px/1 \"IBM Plex Mono\", ui-monospace, monospace; } .ds-budget-input { width:100%; min-width:0; padding:17px 0; border:0; outline:0; background:transparent; color:var(--ink, #2a2f28); font:700 1.4rem/1 \"Source Sans 3\", system-ui, sans-serif; letter-spacing:-.03em; } .ds-budget-input::placeholder { color:var(--ink-faint, #879184); opacity:1; }"
+    },
+    {
+      "name": "Result Sheet",
+      "kind": "card",
+      "refersTo": "fold-panel",
+      "description": "The ruled sheet that lists each chosen part, its reason, price, and vendor.",
+      "html": "<section class=\"ds-result-sheet\"><header><span>CHECKED SHEET</span><span>GAMING PLAN</span></header><div class=\"ds-result-row\"><strong>Processor</strong><span>AMD Ryzen 7 9700X</span><b>$359</b></div></section>",
+      "css": ".ds-result-sheet { overflow:hidden; border:1px solid var(--line, #ccd4c8); border-radius:20px; background:var(--fold, #fafaf7); box-shadow:6px 9px 22px -18px rgba(42,47,40,.8); } .ds-result-sheet header { display:flex; justify-content:space-between; gap:16px; padding:15px 20px; border-bottom:1px solid var(--line, #ccd4c8); background:var(--sage-tint, #dde6da); font:500 10px/1.4 \"IBM Plex Mono\", ui-monospace, monospace; letter-spacing:.16em; text-transform:uppercase; } .ds-result-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line, #ccd4c8); font:400 16px/1.4 \"Source Sans 3\", system-ui, sans-serif; } .ds-result-row strong { font-size:14px; } .ds-result-row b { font-family:\"IBM Plex Mono\", ui-monospace, monospace; }"
+    },
+    {
+      "name": "Part Fold",
+      "kind": "card",
+      "refersTo": "fold-panel",
+      "description": "A horizontal cut-paper choice on the manual wizard rail, with connector and joint dot.",
+      "html": "<button class=\"ds-part-fold\"><span class=\"ds-fold-visual\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></span><span class=\"ds-fold-body\"><span class=\"ds-fold-meta\">PROCESSOR</span><strong>AMD Ryzen 7 9700X</strong><span class=\"ds-fold-foot\"><b>$359</b><em>CHOOSE →</em></span></span></button>",
+      "css": ".ds-part-fold { position:relative; display:flex; width:100%; padding:0; border:1px solid var(--line,#ccd4c8); border-radius:14px 16px 16px 14px; background:var(--fold,#fafaf7); color:var(--ink,#2a2f28); text-align:left; cursor:pointer; box-shadow:5px 7px 16px -14px rgba(42,47,40,.8); transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; } .ds-part-fold::before { content:\"\"; position:absolute; left:-15px; top:28px; width:15px; height:1px; background:var(--line,#ccd4c8); } .ds-part-fold::after { content:\"\"; position:absolute; left:-15px; top:23px; width:11px; height:11px; border:1px solid var(--line,#ccd4c8); border-radius:50%; background:var(--fold,#fafaf7); } .ds-part-fold:nth-child(even) { margin-left:16px; } .ds-part-fold:nth-child(even)::before { left:-31px; width:31px; } .ds-part-fold:nth-child(even)::after { left:-31px; } .ds-part-fold:hover { transform:translateY(-3px); border-color:var(--sage-deep,#627f68); box-shadow:8px 12px 24px -16px rgba(42,47,40,.85); } .ds-part-fold:hover::after,.ds-part-fold:focus-visible::after { border-color:var(--sage-deep,#627f68); background:var(--sage,#90a48e); } .ds-fold-visual { flex:0 0 112px; align-self:stretch; display:grid; place-items:center; border-radius:13px 0 0 13px; background:var(--sage-tint,#dde6da); color:var(--sage-deep,#627f68); } .ds-fold-body { display:flex; flex:1; flex-direction:column; padding:16px; } .ds-fold-meta { font:500 9px/1.4 \"IBM Plex Mono\",ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft,#5f695e); } .ds-fold-body strong { margin-top:9px; font:700 1rem/1.25 \"Source Sans 3\",system-ui,sans-serif; } .ds-fold-foot { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:auto; padding-top:22px; } .ds-fold-foot b { font:500 .95rem/1 \"IBM Plex Mono\",ui-monospace,monospace; } .ds-fold-foot em { font:500 9px/1 \"IBM Plex Mono\",ui-monospace,monospace; letter-spacing:.16em; font-style:normal; text-transform:uppercase; color:var(--sage-deep,#627f68); } @media (max-width:720px) { .ds-fold-visual { flex-basis:84px; } }"
+    },
+    {
+      "name": "Paper Figure",
+      "kind": "custom",
+      "description": "The ruled crank stage with three overlapping folds and a visible crank disk.",
+      "html": "<div class=\"ds-figure-stage\"><div class=\"ds-paper-fold ds-fold-active\">STEP 04 · PROCESSOR</div><div class=\"ds-paper-fold\">STEP 10 · BOARD</div><div class=\"ds-crank-disk\" aria-hidden=\"true\"></div></div>",
+      "css": ".ds-figure-stage { position:relative; min-height:520px; overflow:hidden; border:1px solid var(--line, #ccd4c8); border-radius:28px; background-color:rgba(250,250,247,.72); background-image:repeating-linear-gradient(to bottom, transparent 0 47px, rgba(42,47,40,.055) 47px 48px); box-shadow:0 18px 36px -24px rgba(42,47,40,.34); } .ds-paper-fold { position:absolute; left:11%; top:104px; width:58%; padding:18px 20px 20px; border:1px solid var(--ink, #2a2f28); border-radius:16px 16px 20px 20px; background:var(--fold, #fafaf7); color:var(--ink, #2a2f28); font:500 10px/1.4 \"IBM Plex Mono\", ui-monospace, monospace; letter-spacing:.16em; text-transform:uppercase; box-shadow:8px 11px 20px -14px rgba(42,47,40,.75); transform:rotate(-3deg); } .ds-fold-active { top:225px; left:auto; right:7%; width:60%; border-color:var(--sage-deep, #627f68); background:var(--sage-tint, #dde6da); transform:rotate(3deg); } .ds-crank-disk { position:absolute; right:11%; bottom:34px; width:88px; height:88px; border:1px solid var(--ink, #2a2f28); border-radius:50%; background:var(--paper, #f4f0e7); box-shadow:7px 9px 18px -12px rgba(42,47,40,.8); } @media (max-width:720px) { .ds-figure-stage { min-height:460px; } .ds-crank-disk { width:70px; height:70px; } }"
+    },
+    {
+      "name": "Sticky Paper Navigation",
+      "kind": "nav",
+      "description": "The top paper strip with brand, route links, and a persistent primary action.",
+      "html": "<header class=\"ds-nav\"><nav><a href=\"#build\">GUIDED BUILD</a><a href=\"#manual-configurator\">BUILD BY HAND</a><a href=\"#support\">BACK THE WORKSHOP</a></nav><button class=\"ds-btn-primary\">START A BUILD</button></header>",
+      "css": ".ds-nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:74px; padding:0 24px; border-bottom:1px solid var(--line, #ccd4c8); background:var(--paper, #f4f0e7); } .ds-nav nav { display:flex; align-items:center; gap:28px; } .ds-nav a { padding:8px 0; color:var(--ink-soft, #5f695e); font:500 11px/1 \"IBM Plex Mono\", ui-monospace, monospace; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; transition:color .18s ease; } .ds-nav a:hover { color:var(--ink, #2a2f28); } .ds-nav a:focus-visible { outline:2px solid var(--sage-deep, #627f68); outline-offset:3px; } @media (max-width:720px) { .ds-nav nav { display:none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cranked Steps",
+    "overview": "PART PICKER reads like a small tabletop paper machine that has been opened on a workbench. A kraft-cream ground holds cut-white paper folds, a ruled crank line, and one sage fold that marks the active part. The page does not borrow the glossy language of PC configurators: no lit product plinths, no glass panels, no neon status lights. It earns trust by showing the mechanism — budget, one part at a time, and the hard checks that decide whether the joints meet.\n\nThe system is tactile but restrained. Ink is charcoal rather than black, shadows are soft cast shadows with an offset, and labels are letterpress-cap mono set on tabs and folded strips. The display face is hand-cut and compressed; body copy is a readable workhorse; labels are measured and uppercase. Density alternates between open two-column hero space, tight ruled result rows, and a quieter manual wizard with a visible rail.",
+    "keyCharacteristics": [
+      "Kraft-paper ground with cut-white folds and one sage active fold.",
+      "Hand-cut display caps, workhorse body copy, measured mono labels.",
+      "Tabs, slots, ruled lines, and crank geometry instead of generic card chrome.",
+      "Soft cast shadows and paper grain; no gradients, glass, or neon.",
+      "One authored reveal — a fold opening — used at results and step changes."
+    ],
+    "rules": [
+      {
+        "name": "The One Active Fold Rule",
+        "body": "Sage is the moving part. It marks one active state at a time; never paint two competing folds sage in the same view.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-and-Paper Rule",
+        "body": "Text is charcoal ink on paper or paper on ink. Do not set body copy on sage unless it is a short tab or result header at the established contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Label Rule",
+        "body": "Metadata is mono, uppercase, and tracked at `0.18em`. If a label needs a sentence, it belongs in body copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hand-Cut Rule",
+        "body": "IM Fell English SC is reserved for display and headlines. It never carries body copy, prices inside dense rows, or form fields.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cast Shadow Rule",
+        "body": "Every shadow has a downward offset and a soft blur. Zero-blur block shadows, colored glows, and glass highlights are outside this world.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the kraft ground, cut-white folds, and one sage active fold as the page's material grammar.",
+      "Do use tabs, ruled lines, crank circles, and folded caption strips instead of generic card chrome.",
+      "Do set metadata in IBM Plex Mono, uppercase, at `10px` with `0.18em` tracking.",
+      "Do use soft offset cast shadows with a downward direction.",
+      "Do keep controls explicit and code-backed: \"Build from a budget\", \"Build by hand\", \"Checks pass\".",
+      "Do preserve the single fold-open reveal and honor `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't call the mechanism AI, curated, or a recommendation engine; it is rules and scoring.",
+      "Don't add gradients, glass panels, neon glows, or hard zero-blur offset shadows.",
+      "Don't use a kicker or eyebrow above a heading; the heading carries the weight.",
+      "Don't use emoji or mixed icon libraries; keep drawn, consistent-stroke icons.",
+      "Don't invent stats, testimonials, benchmarks, or authority badges.",
+      "Don't let sage lose its meaning by spreading it across several competing active states."
+    ]
+  }
+}

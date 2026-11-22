@@ -1,41 +1,38 @@
 import { useState } from 'react';
-// eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  AlertCircle, 
-  Cpu, 
-  Gamepad2, 
-  HardDrive, 
-  MemoryStick, 
-  Layout, 
-  Box, 
+import {
+  AlertCircle,
+  Cpu,
+  Gamepad2,
+  HardDrive,
+  MemoryStick,
+  Layout,
+  Box,
   Wind,
   Zap,
-  ArrowRight,
   FileDown,
   Loader2,
-  Gem
+  Gem,
 } from 'lucide-react';
 import { exportToPDF } from '../utils/pdfExport';
 import { composeBuild } from '../utils/curator';
 import Checkout from './checkout';
 
 const PRESETS = [
-  { label: 'Budget', value: '800', preset: 'budget', goal: 'best value-for-money entry build' },
-  { label: 'Gaming', value: '1800', preset: 'gaming', goal: 'high-performance gaming rig' },
-  { label: 'Workstation', value: '3500', preset: 'workstation', goal: 'pro rendering & video workstation' },
-  { label: 'Extreme', value: '5000', preset: 'extreme', goal: 'flagship, no compromises' },
+  { label: 'Starter', value: '800', preset: 'budget', goal: 'a careful entry build' },
+  { label: 'Gaming', value: '1800', preset: 'gaming', goal: 'a high-refresh gaming rig' },
+  { label: 'Studio', value: '3500', preset: 'workstation', goal: 'a rendering and editing workstation' },
+  { label: 'Flagship', value: '5000', preset: 'extreme', goal: 'a no-compromise flagship build' },
 ];
 
 const iconMap = {
-  "cpu": <Cpu size={18} />,
-  "gpu": <Gamepad2 size={18} />,
-  "storage": <HardDrive size={18} />,
-  "ram": <MemoryStick size={18} />,
-  "motherboard": <Layout size={18} />,
-  "case": <Box size={18} />,
-  "cooling": <Wind size={18} />,
-  "psu": <Zap size={18} />,
+  cpu: <Cpu size={18} />,
+  gpu: <Gamepad2 size={18} />,
+  storage: <HardDrive size={18} />,
+  ram: <MemoryStick size={18} />,
+  motherboard: <Layout size={18} />,
+  case: <Box size={18} />,
+  cooling: <Wind size={18} />,
+  psu: <Zap size={18} />,
 };
 
 const Questions = () => {
@@ -47,15 +44,15 @@ const Questions = () => {
 
   const handleExport = async () => {
     setExporting(true);
-    await exportToPDF('curated-build-result', `Curated-Build-${build.total}.pdf`);
+    await exportToPDF('checked-build-result', `Checked-Build-${build.total}.pdf`);
     setExporting(false);
   };
 
-  const handleCurate = () => {
+  const handleBuild = () => {
     const value = Number(budget);
     if (!value || value < 600) {
       setBuild(null);
-      setError("A curated build needs a budget of at least $600.");
+      setError('A checked build starts at $600. Raise the budget and try again.');
       return;
     }
     setError(null);
@@ -63,155 +60,131 @@ const Questions = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-10 glass-panel rounded-[2.5rem] border-ink/5 relative overflow-hidden">
-      <div className="absolute -top-24 -right-24 w-48 h-48 bg-gold/10 rounded-full blur-3xl" />
-      
-      <div className="mb-10 text-center md:text-left relative z-10">
-        <h2 className="font-display font-medium text-4xl text-ink flex items-center justify-center md:justify-start gap-3">
-          <span className="bg-burgundy text-white px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase flex items-center gap-2">
-            <Gem size={13} /> Curated
-          </span>
-          Build Concierge
-        </h2>
-        <p className="text-ink-soft font-normal mt-3">A rule-based engine that picks every part to your intent — instant, no guesswork.</p>
-        
-        <div className="mt-9 flex flex-wrap gap-2 mb-5">
-          {PRESETS.map((p) => (
-            <button
-              key={p.label}
-              onClick={() => {
-                setBudget(p.value);
-                setPreset(p.preset);
-              }}
-              className={`px-5 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.25em] transition-all ${
-                preset === p.preset 
-                  ? 'bg-ink text-ivory' 
-                  : 'bg-white text-ink/45 border border-ink/15 hover:border-ink/40 hover:text-ink'
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+    <div className="fold-panel">
+      <span className="fold-tab" aria-hidden="true">Budget fold</span>
 
-        <div className="flex flex-col md:flex-row gap-4">
-          <div className="relative flex-1 group">
-            <span className="absolute left-6 top-1/2 -translate-y-1/2 font-display text-2xl text-ink/40 group-focus-within:text-burgundy transition-colors">$</span>
-            <input 
-              type="number" 
-              value={budget} 
-              onChange={(e) => setBudget(e.target.value)}
-              className="w-full pl-12 pr-6 py-4 bg-white border border-ink/15 rounded-full focus:border-burgundy outline-none font-display font-medium text-2xl text-ink transition-colors shadow-sm group-hover:border-ink/30"
-              placeholder="Enter budget"
-              aria-label="Budget in USD"
-            />
-          </div>
-          <button 
-            onClick={handleCurate}
-            className="bg-burgundy hover:bg-burgundy-deep text-white px-10 py-4 rounded-full font-medium text-base transition-all flex items-center justify-center gap-3 active:scale-[0.98]"
+      <h3 className="panel-title">Build from a budget</h3>
+      <p className="panel-lede">One budget, one intent, one checked sheet.</p>
+
+      <div className="preset-slots" role="group" aria-label="What is the build for?">
+        {PRESETS.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            aria-pressed={preset === item.preset}
+            className={`slot-button ${preset === item.preset ? 'is-active' : ''}`}
+            onClick={() => {
+              setBudget(item.value);
+              setPreset(item.preset);
+            }}
           >
-            <Gem size={18} />
-            Curate Build
+            <span className="slot-mark" aria-hidden="true" />
+            <span className="slot-copy">
+              <span className="slot-label">{item.label}</span>
+              <span className="slot-note">{item.goal}</span>
+            </span>
+            <span className="slot-budget">${item.value}</span>
           </button>
-        </div>
-        
-        <AnimatePresence>
-          {error && (
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="mt-6 flex items-start gap-3 text-burgundy text-sm font-medium bg-burgundy-tint p-5 rounded-2xl border border-burgundy/10"
-            >
-              <AlertCircle size={20} className="shrink-0" />
-              <p>{error}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        ))}
       </div>
 
-      <AnimatePresence mode="wait">
-        {build && (
-          <motion.div 
-            key="build-result"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="fade-up"
-          >
-            <div id="curated-build-result" className="overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-luxury-card mb-6">
-              <div className="bg-ink px-8 py-5 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Gem size={14} className="text-gold" />
-                  <span className="text-ivory/50 font-mono text-[10px] font-medium uppercase tracking-[0.3em]">Curated Specification 2026</span>
-                </div>
-                <div className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-              </div>
-              
-              <div className="divide-y divide-ink/5">
-                {build.items.map((item) => (
-                  <div key={item.category} className="p-5 flex items-center gap-5 hover:bg-ivory/50 transition-colors group">
-                    <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#f0ece2] flex items-center justify-center shrink-0 border border-ink/5">
-                      {item.image ? (
-                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
-                      ) : (
-                        <span className="text-burgundy">{iconMap[item.category]}</span>
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-mono text-[9px] font-medium text-ink/40 uppercase tracking-[0.25em] mb-1">{item.label}</p>
-                      <p className="text-ink font-medium text-sm leading-tight">{item.name}</p>
-                      <p className="text-ink/45 text-[11px] mt-0.5">{item.rationale}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-display font-medium text-lg text-ink">${item.price}</p>
-                      <a 
-                        href={item.url} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="font-mono text-[8px] font-medium uppercase tracking-[0.2em] text-burgundy hover:text-burgundy-deep"
-                      >
-                        {item.vendor}
-                      </a>
-                    </div>
-                    <ArrowRight size={14} className="text-ink/15 group-hover:text-gold transition-colors" />
-                  </div>
-                ))}
-              </div>
-              
-              <div className="px-8 py-5 bg-ivory/70 flex justify-between items-center border-t border-ink/5">
-                <div>
-                  <span className="font-mono text-[9px] text-ink/40 font-medium uppercase tracking-[0.25em] block">Total Investment</span>
-                  <span className="font-mono text-[9px] text-ink/30 font-medium uppercase tracking-[0.25em] mt-1 block">Requires {build.requiredPsu}W supply</span>
-                </div>
-                <span className="font-display font-medium text-2xl text-burgundy">${build.total}</span>
-              </div>
-              {build.overBudget && (
-                <div className="px-8 py-3 bg-gold/10 border-t border-gold/30">
-                  <p className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-ink/60">
-                    Slightly over budget by ${build.overBudgetBy} — every part is already at its minimum tier.
-                  </p>
-                </div>
-              )}
+      <div className="guided-form">
+        <label className="budget-field">
+          <span className="budget-prefix">$</span>
+          <input
+            type="number"
+            value={budget}
+            onChange={(event) => setBudget(event.target.value)}
+            className="budget-input"
+            placeholder="Enter a budget"
+            aria-label="Budget in USD"
+          />
+        </label>
+        <button type="button" className="btn btn-primary" onClick={handleBuild}>
+          <Gem size={17} aria-hidden="true" />
+          Build this sheet
+        </button>
+      </div>
+
+      {error && (
+        <div className="notice" role="alert">
+          <AlertCircle size={19} className="shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {build && (
+        <div className="result-wrap fold-open" key={`${build.total}-${preset}`}>
+          <div id="checked-build-result" className="result-sheet">
+            <div className="result-header">
+              <span>Checked sheet</span>
+              <span>{preset} plan</span>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button 
-                onClick={handleExport}
-                disabled={exporting}
-                className="flex-1 bg-ink hover:bg-black text-ivory py-4 rounded-full font-medium text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {exporting ? <Loader2 className="animate-spin" size={18} /> : <FileDown size={18} />}
-                {exporting ? 'Generating PDF...' : 'Download Build Specs (PDF)'}
-              </button>
-              <Checkout 
-                amount={build.total} 
-                label="Support Project"
-                className="flex-1 bg-burgundy hover:bg-burgundy-deep text-white py-4 rounded-full font-medium text-sm transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
-              />
+            <div>
+              {build.items.map((item) => (
+                <div className="result-row" key={item.category}>
+                  <div className="result-icon">
+                    {item.image ? (
+                      <img src={item.image} alt="" loading="lazy" />
+                    ) : (
+                      iconMap[item.category] || <Cpu size={18} />
+                    )}
+                  </div>
+                  <div>
+                    <p className="result-label">{item.label}</p>
+                    <p className="result-name">{item.name}</p>
+                    <p className="result-reason">{item.rationale}</p>
+                  </div>
+                  <div>
+                    <p className="result-price">${item.price}</p>
+                    <a
+                      className="result-vendor"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.vendor}
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="result-total">
+              <div>
+                <span className="result-total-label">Sheet total</span>
+                <span className="result-total-label">Needs a {build.requiredPsu}W supply</span>
+              </div>
+              <span className="result-total-value">${build.total}</span>
+            </div>
+
+            {build.overBudget && (
+              <div className="over-budget">
+                Over budget by ${build.overBudgetBy} — every part is already at its lowest viable
+                tier.
+              </div>
+            )}
+          </div>
+
+          <div className="action-row">
+            <button
+              type="button"
+              className="btn btn-quiet"
+              onClick={handleExport}
+              disabled={exporting}
+            >
+              {exporting ? <Loader2 className="animate-spin" size={17} /> : <FileDown size={17} />}
+              {exporting ? 'Preparing...' : 'Download the sheet (PDF)'}
+            </button>
+            <Checkout
+              amount={build.total}
+              label="Back this build"
+              className="btn btn-sage"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

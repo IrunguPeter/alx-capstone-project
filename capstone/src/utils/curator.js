@@ -1,7 +1,10 @@
 import { CATALOG, CATEGORIES, CATEGORY_LABELS } from '../data/partsCatalog.js';
+import { adaptCatalog, createCompatibility } from './compatibility.js';
+
+const compatibility = createCompatibility(adaptCatalog(CATALOG));
 
 // ---------------------------------------------------------------------------
-// Deterministic build curator.
+// Deterministic build rules and scoring.
 // Encodes classic PC-building heuristics as data + scoring functions.
 // No prompts, no network, no randomness: same input -> same build, every time.
 // ---------------------------------------------------------------------------
@@ -36,11 +39,6 @@ function allocationsFor(profile, budget) {
     result[key] = budget * Math.min(0.45, Math.max(0.03, weight));
   }
   return result;
-}
-
-// Required PSU wattage: component draw plus a safety margin, rounded up.
-function requiredPsuWattage(totalTdp) {
-  return Math.ceil((totalTdp * 1.35) / 50) * 50;
 }
 
 function costFit(part, alloc) {
@@ -99,8 +97,7 @@ function scoreCategory(category, part, ctx) {
       break;
     }
     case 'psu': {
-      const required = requiredPsuWattage(ctx.totalTdp);
-      if (part.wattage < required) return -1;
+      const required = compatibility.requiredPsuWattage(ctx.totalTdp);
       const headroom = part.wattage >= required * 1.25 ? 1 : 0.9;
       score = costFit(part, alloc) * headroom;
       break;
@@ -113,26 +110,6 @@ function scoreCategory(category, part, ctx) {
     score = score / Math.pow(part.price / 100, 0.65);
   }
   return score;
-}
-
-function isPartCompatible(category, part, ctx) {
-  const { picks } = ctx;
-  switch (category) {
-    case 'motherboard':
-      return part.socket === picks.cpu?.socket;
-    case 'ram':
-      return part.ramType === (picks.motherboard?.ramType || picks.cpu?.ramType);
-    case 'case': {
-      if (picks.motherboard?.size === 'ATX' && part.size !== 'ATX') return false;
-      if (picks.gpu && part.gpuClearance < picks.gpu.length) return false;
-      if (picks.cooling && part.cpuClearance < picks.cooling.height) return false;
-      return true;
-    }
-    case 'psu':
-      return part.wattage >= requiredPsuWattage(ctx.totalTdp);
-    default:
-      return true;
-  }
 }
 
 function sortByScore(a, b) {
@@ -158,8 +135,7 @@ export function buildProfile(preset) {
 
 // Pick the best-scoring compatible part for a category given current context.
 export function pickPart(category, ctx) {
-  const ranked = CATALOG[category]
-    .filter((part) => isPartCompatible(category, part, ctx))
+  const ranked = compatibility.candidatesFor(category, ctx.picks)
     .map((part) => ({ part, score: scoreCategory(category, part, ctx) }))
     .sort(sortByScore);
   return ranked[0]?.part || null;
@@ -196,8 +172,8 @@ function run(profile, alloc, parsedBudget) {
     for (const category of CATEGORIES) {
       const current = picks[category];
       if (!current) continue;
-      const cheaper = CATALOG[category]
-        .filter((part) => part.price < current.price && isPartCompatible(category, part, buildCtx()))
+      const cheaper = compatibility.candidatesFor(category, picks)
+        .filter((part) => part.price < current.price)
         .map((part) => ({ part, score: scoreCategory(category, part, buildCtx()) }))
         .sort(sortByScore);
       if (!cheaper.length) continue;
@@ -242,7 +218,7 @@ export function composeBuild(preset, budget) {
   }
 
   const totalTdp = Object.values(picks).reduce((sum, part) => sum + (part?.tdp || 0), 0);
-  const requiredPsu = requiredPsuWattage(totalTdp);
+  const requiredPsu = compatibility.requiredPsuWattage(totalTdp);
 
   const items = CATEGORIES.map((category) => {
     const part = picks[category];
@@ -254,6 +230,13 @@ export function composeBuild(preset, budget) {
       price: part.price,
       tdp: part.tdp,
       wattage: part.wattage,
+      socket: part.socket,
+      ramType: part.ramType,
+      size: part.size,
+      length: part.length,
+      height: part.height,
+      gpuClearance: part.gpuClearance,
+      cpuClearance: part.cpuClearance,
       vendor: part.vendor,
       url: part.url,
       image: part.image,
@@ -279,12 +262,12 @@ export function rationale(category, part, profile) {
   const g = profile.gaming ?? 0;
   switch (category) {
     case 'gpu':
-      if (p > 0.7) return `${part.vram}GB VRAM for rendering & AI workloads`;
+      if (p > 0.7) return `${part.vram}GB VRAM for memory-heavy work`;
       if (g > 0.7) return `${part.vram}GB VRAM for high-refresh gaming`;
-      return 'Balanced 1080p-1440p performance';
+      return 'Mid-tier card chosen for this budget';
     case 'cpu':
       if (p > 0.7) return `${part.cores} cores for parallel workloads`;
-      if (g > 0.7) return 'Low-latency gaming cores';
+      if (g > 0.7) return `${part.cores} cores for this gaming budget`;
       return 'Best value in its tier';
     case 'motherboard':
       return `Mates with your ${part.socket} processor`;
@@ -293,7 +276,7 @@ export function rationale(category, part, profile) {
     case 'storage':
       return `${Math.round(part.capacityGB / 1000)}TB NVMe for the games & projects you keep`;
     case 'cooling':
-      return part.type === 'Liquid' ? 'AIO liquid loop for hot chips' : 'Twin-tower air, silent under load';
+      return part.type === 'Liquid' ? 'Liquid cooler for the selected socket' : 'Air cooler for the selected socket';
     case 'case':
       return 'Fits your components with clearance to spare';
     case 'psu':

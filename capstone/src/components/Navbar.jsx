@@ -1,44 +1,36 @@
-import React from 'react';
-
-const Navbar = ({ onNewBuild }) => {
-  const navLinks = [
-    { name: 'Dashboard', href: '#', active: true },
-    { name: 'Hardware 2026', href: '#' },
-    { name: 'Support', href: '#' },
-  ];
-
+const Navbar = ({ onNewBuild, onManual }) => {
   return (
-    <nav className="bg-ivory/90 backdrop-blur-md px-6 md:px-10 py-5 flex items-center justify-between border-b border-ink/10 sticky top-0 z-50">
-      {/* Left Section: Navigation Links */}
-      <div className="hidden md:flex items-center gap-8">
-        {navLinks.map((link) => (
-          <a
-            key={link.name}
-            href={link.href}
-            className={`font-mono text-[11px] uppercase tracking-[0.25em] transition-colors ${
-              link.active ? 'text-ink' : 'text-ink/40 hover:text-ink'
-            }`}
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-
-      {/* Right Section: Actions */}
-      <div className="flex items-center gap-5 ml-auto">
-        <button 
-          onClick={onNewBuild}
-          className="bg-burgundy hover:bg-burgundy-deep text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-colors active:scale-[0.98]"
-        >
-          New Build
+    <header className="top-strip">
+      <div className="nav-inner">
+        <button className="brand" onClick={onNewBuild} aria-label="PART PICKER — start a build">
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="13" r="7" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M12 13V4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="12" cy="3.5" r="2.2" fill="currentColor" />
+              <circle cx="12" cy="13" r="1.6" fill="#90a48e" />
+            </svg>
+          </span>
+          <span className="brand-name">PART<span>PICKER</span></span>
         </button>
-        <div className="w-10 h-10 rounded-full bg-white border border-ink/10 flex items-center justify-center text-ink/50 cursor-pointer hover:border-burgundy/40 hover:text-burgundy transition-colors">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-        </div>
+
+        <nav className="nav-links" aria-label="Primary navigation">
+          <button type="button" className="nav-link" onClick={onNewBuild}>
+            Guided build
+          </button>
+          <button type="button" className="nav-link" onClick={onManual}>
+            Build by hand
+          </button>
+          <a className="nav-link" href="#support">
+            Back the workshop
+          </a>
+        </nav>
+
+        <button type="button" className="btn btn-primary btn-small" onClick={onNewBuild}>
+          Start a build
+        </button>
       </div>
-    </nav>
+    </header>
   );
 };
 

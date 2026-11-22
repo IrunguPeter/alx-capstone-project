@@ -17,76 +17,92 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-ivory font-sans text-ink">
-      <Navbar onNewBuild={scrollToBuild} />
-      
-      {/* 1. Hero Section */}
-      <Hero onStartAI={scrollToBuild} onManual={scrollToManualBuild} />
+    <div className="min-h-screen">
+      <Navbar onNewBuild={scrollToBuild} onManual={scrollToManualBuild} />
 
-      {/* 2. Main Build Tool Section */}
-      <main ref={buildSectionRef} className="max-w-7xl mx-auto px-8 py-32 bg-ivory">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          
-          {/* Left Side: Info Text */}
-          <div className="lg:col-span-4 mb-6">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">The Concierge</span>
-            <h2 className="mt-5 font-display font-medium text-4xl text-ink leading-tight">What the Concierge checks</h2>
-            <p className="mt-5 text-ink-soft leading-relaxed">Three quiet promises behind every curated build.</p>
+      <Hero onGuided={scrollToBuild} onManual={scrollToManualBuild} />
 
-            <div className="mt-12 border-y border-ink/10 divide-y divide-ink/10">
-              {[
-                { n: '01', title: 'Budget, balanced', body: 'Every dollar is apportioned across components — never all in one basket.' },
-                { n: '02', title: 'Fits, verified', body: 'Sockets, chassis clearance and PSU wattage are checked as hard rules.' },
-                { n: '03', title: 'Real, buyable', body: 'Only current, purchasable 2026 hardware ever leaves the catalogue.' },
-              ].map((f) => (
-                <div key={f.n} className="py-7">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-gold">{f.n}</span>
-                    <h3 className="font-display font-medium text-xl text-ink">{f.title}</h3>
+      <section ref={buildSectionRef} className="section">
+        <div className="page-width">
+          <div className="section-head">
+            <h2 className="section-title">Begin with one turn.</h2>
+            <p className="section-lede">
+              Name a budget and an intent, or choose every part yourself. The checks live inside the
+              mechanism, not on a badge at the end.
+            </p>
+          </div>
+
+          <div className="guided-layout">
+            <div>
+              <div className="proof-list">
+                {[
+                  {
+                    tag: 'Budget',
+                    title: 'Every category gets its share',
+                    body: 'A preset spreads the budget across all eight required parts.',
+                  },
+                  {
+                    tag: 'Fit',
+                    title: 'The joints really meet',
+                    body: 'Socket, memory type, case clearance and power headroom are checked on every turn.',
+                  },
+                  {
+                    tag: 'Source',
+                    title: 'One parts catalogue',
+                    body: 'Guided and hand-built sheets draw from the same catalogue, under the same rules.',
+                  },
+                ].map((item) => (
+                  <div className="proof-row" key={item.tag}>
+                    <span className="proof-tag">{item.tag}</span>
+                    <div>
+                      <h3 className="proof-title">{item.title}</h3>
+                      <p className="proof-copy">{item.body}</p>
+                    </div>
                   </div>
-                  <p className="mt-2 pl-9 text-sm text-ink-soft leading-relaxed">{f.body}</p>
-                </div>
-              ))}
-            </div>
-            
-            <div className="mt-12 border border-gold/40 p-8 relative">
-              <div className="hairline-gold absolute top-0 left-8 right-8" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-4">Maison note · 2026</p>
-              <p className="font-display font-light italic text-2xl leading-relaxed text-ink">"In 2026, don't settle for less than 32GB of RAM."</p>
-            </div>
-          </div>
+                ))}
+              </div>
 
-          {/* Right Side: The Interactive Component */}
-          <div className="lg:col-span-8">
-             <Questions />
-          </div>
+              <div className="proof-note">
+                <p className="proof-note-title">No mystery in the mechanism</p>
+                <p>
+                  The guided route uses rules and scoring, with no prompt and no random draw. The same budget
+                  and intent always fold into the same build.
+                </p>
+              </div>
+            </div>
 
+            <Questions />
+          </div>
         </div>
+      </section>
 
-        {/* Manual Build Section */}
-        <div ref={manualBuildRef} className="mt-48 pt-32 border-t border-ink/10 bg-ivory">
-          <div className="text-center mb-20">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-4 block">Precision, by hand</span>
-            <h2 className="font-display font-medium text-5xl text-ink mb-6">Manual Configurator</h2>
-            <p className="text-ink-soft max-w-2xl mx-auto text-xl leading-relaxed font-light">
-              Prefer to pick your own parts? Use our high-precision wizard to build your dream machine manually.
+      <section
+        ref={manualBuildRef}
+        id="manual-configurator"
+        className="manual-section paper-grain"
+      >
+        <div className="page-width">
+          <div className="manual-head">
+            <h2 className="section-title">Choose every fold yourself.</h2>
+            <p className="section-lede">
+              The same checks stay on the sheet as you choose. One fold opens the next compatible
+              part until the build is complete.
             </p>
           </div>
           <Build />
         </div>
-      </main>
+      </section>
 
-      {/*footer*/}
-      <footer className="bg-ivory border-t border-ink/10 py-24 text-center">
-        <div className="flex justify-center items-center gap-3 mb-8">
-          <div className="text-burgundy">
-            <svg className="w-9 h-9" fill="currentColor" viewBox="0 0 24 24">
-               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <span className="text-ink font-display font-medium text-2xl tracking-tight">PART<span className="text-burgundy">PICKER</span></span>
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="13" r="7" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M12 13V4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="12" cy="3.5" r="2.2" fill="currentColor" />
+          </svg>
+          PART<span>PICKER</span>
         </div>
-        <p className="text-ink/40 text-sm font-medium tracking-wide">© 2026 PC Part Picker. Deterministic, rule-based curation.</p>
+        <p>Rules, not prompts · Checks you can read · One honest sheet</p>
       </footer>
     </div>
   );

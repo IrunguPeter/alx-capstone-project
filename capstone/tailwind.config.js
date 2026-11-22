@@ -1,51 +1,35 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx,py}",
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx,py}',
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+        display: ['"IM Fell English SC"', 'Georgia', 'serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        ivory: '#f6f3ec',
-        paper: '#ffffff',
+        paper: '#f4f0e7',
+        fold: '#fafaf7',
+        line: '#ccd4c8',
         ink: {
-          DEFAULT: '#1a1714',
-          soft: '#6f685e',
-          faint: '#a49c90',
+          DEFAULT: '#2a2f28',
+          soft: '#5f695e',
+          faint: '#879184',
         },
-        burgundy: {
-          DEFAULT: '#9e1b32',
-          deep: '#7c1526',
-          tint: '#f5e8ea',
-        },
-        gold: {
-          DEFAULT: '#b08d3f',
-          faint: '#e9dfc8',
+        sage: {
+          DEFAULT: '#90a48e',
+          deep: '#627f68',
+          tint: '#dde6da',
         },
       },
       boxShadow: {
-        'luxury-card': '0 24px 48px -24px rgba(26, 23, 20, 0.18)',
-        'luxury-panel': '0 40px 80px -48px rgba(26, 23, 20, 0.28)',
+        fold: '0 18px 36px -24px rgba(42, 47, 40, 0.34)',
+        lift: '0 28px 54px -28px rgba(42, 47, 40, 0.4)',
       },
-      backgroundImage: {
-        'cyber-gradient': 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)',
-      },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        }
-      }
     },
   },
   plugins: [],
